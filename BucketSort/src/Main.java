@@ -1,3 +1,4 @@
+import java.util.Arrays;
 import java.util.Scanner;
 
 // 1-100读入10个数排序
@@ -22,6 +23,11 @@ public class Main {
                 System.out.print(i+" ");
             }
         }
+        System.out.println();
+
+        int[] b = new int[n];
+        System.out.println(Arrays.toString(b));
+        String[] parts = scan.nextLine().split(" ");
     }
 
 
