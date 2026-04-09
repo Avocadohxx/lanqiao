@@ -3,6 +3,7 @@ import java.util.*;
 public class J16D {
     public static void main(String[] args){
         Scanner scan = new Scanner(System.in);
+        if(!scan.hasNextInt()) return;
         int n = scan.nextInt();
         int m = scan.nextInt();
         scan.nextLine();
@@ -19,7 +20,7 @@ public class J16D {
         // narrInt marrInt
 //        System.out.println(Arrays.toString(narrInt));
 //        System.out.println(Arrays.toString(marrInt));
-        answer(n,m,narrInt,marrInt);
+        System.out.println(answer(n,m,narrInt,marrInt));
     }
     
     public static boolean isPrime(int s){
@@ -31,20 +32,23 @@ public class J16D {
         return true;
     }
 
-    public static void answer(int n,int m,int[] narrInt, int[] marrInt){
+    public static int answer(int n,int m,int[] narrInt, int[] marrInt){
         int sum = n+m;
         int count = 0;
-        List<Integer> res = new ArrayList<Integer>();
+        HashSet<Integer> res = new HashSet<>();
         for (int i = 0; i < narrInt.length; i++) {
             for (int j = 0; j < marrInt.length; j++) {
                 int sumTemp = narrInt[i]+marrInt[j];
-                if(!res.contains(sumTemp)){
+                if(sumTemp <= sum){
                     res.add(sumTemp);
                 }
             }
         }
-        for (int i = 0; i < res.size(); i++) {
-
+        for (int s:res ) {
+            if (isPrime(s)){
+                count++;
+            }
         }
+        return count;
     }
 }
